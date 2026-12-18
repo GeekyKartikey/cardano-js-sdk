@@ -30,7 +30,7 @@ export class Anchor {
     if (url.length > MAX_URL_SIZE_STR_LENGTH)
       throw new InvalidArgumentError(
         'url',
-        `url must be less or equal to 64 characters long, actual size ${url.length}`
+        `url must be less or equal to ${MAX_URL_SIZE_STR_LENGTH} characters long, actual size ${url.length}`
       );
 
     this.#url = url;

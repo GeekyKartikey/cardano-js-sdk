@@ -52,4 +52,9 @@ describe('Anchor', () => {
     const anchorCbor = anchor.toCbor();
     expect(Anchor.fromCbor(anchorCbor)).toEqual(anchor);
   });
+
+  it('reports the URL limit and actual length for a 129-character URL', () => {
+    const url = core.url.padEnd(129, 'a');
+    expect(() => Anchor.fromCore({ ...core, url })).toThrow('128 characters long, actual size 129');
+  });
 });
